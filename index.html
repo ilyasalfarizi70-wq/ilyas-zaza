@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffc1d9,#ff8fbd);
+ color:#71334e;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* PASSWORD */
+#lockScreen{
+ position:fixed;inset:0;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;
+ background:linear-gradient(145deg,#ffb6d2,#f47eae);
+}
+.lock-card{
+ width:100%;max-width:390px;
+ padding:30px 22px;text-align:center;
+ border:1px solid #ffffff80;
+ border-radius:25px;
+ background:#ffffff45;
+ backdrop-filter:blur(12px);
+ box-shadow:0 10px 35px #a83b6940;
+}
+.lock-card h1{font-size:28px}
+.lock-card input{
+ width:100%;padding:14px;
+ border:1px solid white;
+ border-radius:13px;
+ background:#ffffffa8;
+ text-align:center;
+ outline:none;
+}
+.lock-card button,.main-btn{
+ border:0;border-radius:20px;
+ padding:12px 24px;
+ background:#e94f91;color:white;
+ margin-top:12px;
+}
+#warning{font-size:12px;color:#a52c5e;min-height:18px}
+
+/* HEADER */
+header{
+ position:sticky;top:0;z-index:100;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:12px 17px;
+ background:#ffe2edeb;
+ backdrop-filter:blur(10px);
+ box-shadow:0 2px 10px #9a416122;
+}
+header h3{margin:0;font-size:17px}
+.header-actions{display:flex;gap:9px;align-items:center}
+.header-actions button{
+ border:0;border-radius:10px;
+ padding:9px 11px;background:#f7a5c5;color:#71334e;
+}
+#menuPanel{
+ position:absolute;right:12px;top:58px;
+ width:220px;max-height:70vh;overflow:auto;
+ padding:10px;border-radius:15px;
+ background:#fff0f6;
+ box-shadow:0 5px 20px #71334e44;
+}
+#menuPanel button{
+ display:block;width:100%;text-align:left;
+ padding:11px;border:0;border-radius:9px;
+ margin:3px 0;background:transparent;color:#71334e;
+}
+#menuPanel button:hover{background:#ffd0e2}
+.music-box{display:flex;align-items:center;gap:5px;font-size:12px}
+.music-box input{width:65px}
+
+/* HALAMAN */
+.page{
+ min-height:90vh;
+ padding:55px 20px;
+ display:flex;align-items:center;justify-content:center;
+ scroll-margin-top:65px;
+}
+.content{
+ width:100%;max-width:650px;
+ padding:28px 20px;
+ text-align:center;
+ border:1px solid #ffffff8c;
+ border-radius:25px;
+ background:#ffffff55;
+ box-shadow:0 8px 25px #9a416122;
+}
+.page-number{
+ font-size:12px;letter-spacing:3px;
+ color:#a64a72;margin-bottom:15px;
+}
+h1{font-size:30px;margin:12px 0}
+h2{font-size:23px}
+p{line-height:1.7}
+.small{font-size:12px;opacity:.8}
+input,textarea{
+ width:100%;padding:12px;
+ border:1px solid #e9a2bf;
+ border-radius:12px;
+ background:#ffffffa8;
+ outline:none;color:#71334e;
+}
+textarea{resize:vertical;min-height:100px}
+.field{margin:13px 0;text-align:left}
+.field label{display:block;font-size:13px;margin-bottom:7px}
+.card-btn{
+ border:0;border-radius:13px;
+ padding:11px 17px;
+ background:#e94f91;color:white;
+ margin:5px;
+}
+.heart{font-size:40px}
+.divider{height:1px;background:#ffffff99;margin:20px 0}
+
+/* FOTO */
+.photo-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;margin-top:18px;
+}
+.photo-grid img{
+ width:100%;height:160px;
+ object-fit:cover;border-radius:15px;
+ background:#ffffff88;
+}
+.photo-grid img:last-child{grid-column:1/3}
+
+/* WISHLIST */
+.wish-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid white;
+ border-radius:13px;
+ background:#ffffff65;
+ cursor:pointer;
+ text-align:left;
+}
+.wish-item input{
+ width:20px;height:20px;
+ accent-color:#e94f91;
+ flex-shrink:0;
+ padding:0;
+}
+.wish-item span{flex:1}
+.wish-item input:checked + span{
+ text-decoration:line-through;
+ opacity:.55;
+}
+
+/* MEMORY GAME */
+.memory-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;margin:20px auto;max-width:380px;
+}
+.memory-card{
+ height:75px;border:0;border-radius:12px;
+ background:#e96b9f;color:white;font-size:27px;
+}
+.memory-card.open,.memory-card.done{
+ background:#fff0f6;color:#a33e6d;
+}
+
+/* PUZZLE */
+.puzzle{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:4px;max-width:330px;margin:20px auto;
+}
+.puzzle button{
+ aspect-ratio:1;border:2px solid white;
+ border-radius:7px;background-size:300% 300%;
+}
+.puzzle button.selected{outline:4px solid #e94f91}
+
+/* ENVELOPES */
+.envelopes{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:20px;
+}
+.envelope{
+ padding:20px 8px;border:1px solid white;
+ border-radius:15px;background:#ffe5ef;
+ color:#9c4269;font-size:15px;
+}
+#letterModal{
+ position:fixed;inset:0;z-index:500;
+ background:#0008;display:none;
+ align-items:center;justify-content:center;padding:20px;
+}
+.letter{
+ max-width:400px;width:100%;padding:25px;
+ border-radius:20px;background:#fff0f6;text-align:center;
+}
+
+/* TANDA TANGAN */
+.signature-area{margin:20px 0;text-align:left}
+.signature-area label{display:block;margin-bottom:8px}
+.signature-area canvas{
+ display:block;width:100%;height:160px;
+ background:#fff9fc;
+ border:2px dashed #d982a7;
+ border-radius:12px;
+ touch-action:none;
+}
+
+/* PESAN */
+.message-item{
+ margin-top:12px;padding:13px;
+ text-align:left;border-radius:13px;
+ background:#fff0f6;overflow-wrap:anywhere;
+}
+.message-item strong{
+ display:block;margin-bottom:7px;color:#a33e6d;
+}
+footer{text-align:center;padding:25px;font-size:12px}
+
+@media(max-width:380px){
+ h1{font-size:25px}
+ .content{padding:23px 15px}
+ .memory-card{height:65px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lockScreen">
+ <div class="lock-card">
+  <div style="font-size:45px">💗</div>
+  <div class="page-number">THE DAY WE KNEW EACH OTHER</div>
+  <h1>SPECIAL DATE🤍</h1>
+  <p>Tanggal istimewah...</p>
+  <input id="passwordInput"
+   type="text" inputmode="numeric"
+   maxlength="10" placeholder="DD-MM-YYYY">
+  <div id="warning">Masukkan tanggal dengan tanda strip (-)</div>
+  <button onclick="checkPassword()">Mulai Perjalanan</button>
+ </div>
+</div>
+
+<!-- HEADER -->
+<header id="siteHeader" class="hidden">
+ <h3>For You 🤍</h3>
+ <div class="header-actions">
+  <div class="music-box">
+   <button onclick="toggleMusic()">♫</button>
+   <input id="volume" type="range"
+    min="0" max="1" step="0.01"
+    value="0.2" aria-label="Volume musik">
+  </div>
+  <button onclick="toggleMenu()">☰</button>
+ </div>
+ <div id="menuPanel" class="hidden"></div>
+</header>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<main id="website" class="hidden">
+
+<!-- HALAMAN 1 -->
+<section class="page" id="page1">
+ <div class="content">
+  <div class="page-number">PAGE 1 / 12</div>
+  <div class="heart">💗</div>
+  <div class="page-number">A LITTLE QUESTION</div>
+  <h1>For You 🤍</h1>
+  <p>Ada sesuatu yang sudah disiapkan khusus untukmu.</p>
+  <p>Semoga setiap halaman bisa membuatmu tersenyum.</p>
+  <button class="main-btn" onclick="goPage(2)">Mulai membaca ↓</button>
+ </div>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page" id="page2">
+ <div class="content">
+  <div class="page-number">PAGE 2 / 12</div>
+  <h1>Our Memories 📸</h1>
+  <p>Beberapa kenangan yang ingin selalu disimpan.</p>
+  <div class="photo-grid">
+   <img src="foto1.jpg" alt="Kenangan 1">
+   <img src="foto2.jpg" alt="Kenangan 2">
+   <img src="foto3.jpg" alt="Kenangan 3">
+   <img src="foto4.jpg" alt="Kenangan 4">
+   <img src="foto5.jpg" alt="Kenangan 5">
+  </div>
+  <p class="small">Ganti foto1.jpg sampai foto5.jpg dengan foto kalian.</p>
+ </div>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page" id="page3">
+ <div class="content">
+  <div class="page-number">PAGE 3 / 12</div>
+  <h1>A Little Message 💌</h1>
+  <p>Terima kasih sudah menjadi bagian dari cerita ini. Setiap momen sederhana bisa menjadi kenangan yang berarti.</p>
+  <p>Semoga kita selalu bisa saling menghargai, memahami, dan mendukung satu sama lain.</p>
+  <div class="heart">🤍</div>
+ </div>
+</section>
+
+<!-- HALAMAN 4: WISHLIST -->
+<section class="page" id="page4">
+ <div class="content">
+  <div class="page-number">PAGE 4 / 12</div>
+  <h1>My Wishlist and You 💗</h1>
+  <p>Hal-hal sederhana yang ingin kita lakukan bersama.</p>
+
+  <div id="wishlist" style="text-align:left;margin-top:22px">
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="0">
+    <span>Petik strawberry 🍓</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="1">
+    <span>Kanjuruhan ⚽</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="2">
+    <span>Ke Kayutangan 🌆</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="3">
+    <span>Nonton bioskop 🎬</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="4">
+    <span>Photobooth 📸</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="5">
+    <span>Ke pantai 🌊</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="6">
+    <span>Mbakso di Turen 🍜</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="7">
+    <span>Petik bunga 🌷</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="8">
+    <span>Berbagi makanan 🍱</span>
+   </label>
+
+   <label class="wish-item">
+    <input type="checkbox" data-wish="9">
+    <span>Horeg date 🎶</span>
+   </label>
+
+  </div>
+
+  <div class="divider"></div>
+  <p id="wishProgress">0 / 10 wishlist selesai</p>
+  <p class="small">Centang jika sudah dilakukan. Kamu bisa mencentang atau menghilangkannya kapan saja ❤️</p>
+ </div>
+</section>
+
+<!-- HALAMAN 5 -->
+<section class="page" id="page5">
+ <div class="content">
+  <div class="page-number">PAGE 5 / 12</div>
+  <h1>A Special Gift 🎁</h1>
+  <p>Ada hadiah kecil untukmu.</p>
+  <div class="heart">🎁</div>
+  <button class="main-btn" onclick="openGift()">Buka hadiah</button>
+  <p id="giftText"></p>
+ </div>
+</section>
+
+<!-- HALAMAN 6 -->
+<section class="page" id="page6">
+ <div class="content">
+  <div class="page-number">PAGE 6 / 12</div>
+  <h1>Your Desire 🌸</h1>
+  <p>Tuliskan keinginan atau harapanmu di sini.</p>
+
+  <div class="field">
+   <label>Keinginanmu (opsional)</label>
+   <textarea id="desire" placeholder="Tulis keinginanmu..."></textarea>
+  </div>
+
+  <div class="field">
+   <label>Tanggal (opsional)</label>
+   <input id="desireDate" type="date">
+  </div>
+
+  <button class="card-btn" onclick="saveDesire()">Simpan keinginan</button>
+  <p id="desireStatus" class="small"></p>
+ </div>
+</section>
+
+<!-- HALAMAN 7 -->
+<section class="page" id="page7">
+ <div class="content">
+  <div class="page-number">PAGE 7 / 12</div>
+  <h1>Memory Match 🎮</h1>
+  <p>Cocokkan semua kartu yang memiliki gambar sama.</p>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <p id="gameStatus">Pasangan ditemukan: 0 / 8</p>
+  <button class="card-btn" onclick="startMemory()">Ulangi permainan</button>
+ </div>
+</section>
+
+<!-- HALAMAN 8 -->
+<section class="page" id="page8">
+ <div class="content">
+  <div class="page-number">PAGE 8 / 12</div>
+  <h1>Photo Puzzle 🧩</h1>
+  <p>Susun potongan foto sampai menjadi gambar utuh.</p>
+  <div class="puzzle" id="puzzle"></div>
+  <p id="puzzleStatus" class="small">Pilih dua bagian untuk menukar posisinya.</p>
+  <button class="card-btn" onclick="startPuzzle()">Acak ulang</button>
+ </div>
+</section>
+
+<!-- HALAMAN 9 -->
+<section class="page" id="page9">
+ <div class="content">
+  <div class="page-number">PAGE 9 / 12</div>
+  <h1>Our Happy Day 🌅</h1>
+  <p>Bayangkan hari-hari yang dipenuhi hal sederhana: tertawa bersama, saling mendukung, dan menikmati waktu dengan bahagia.</p>
+  <div style="font-size:65px">🏡 🌷 ☀️</div>
+  <p>Semoga banyak hari baik menunggu di depan.</p>
+ </div>
+</section>
+
+<!-- HALAMAN 10 -->
+<section class="page" id="page10">
+ <div class="content">
+  <div class="page-number">PAGE 10 / 12</div>
+  <h1>Open When 💌</h1>
+  <p>Pilih amplop sesuai suasana hatimu.</p>
+
+  <div class="envelopes">
+   <button class="envelope" onclick="openLetter(0)">💌<br>Open when you're sad</button>
+   <button class="envelope" onclick="openLetter(1)">💌<br>Open when you miss me</button>
+   <button class="envelope" onclick="openLetter(2)">💌<br>Open when you're happy</button>
+   <button class="envelope" onclick="openLetter(3)">💌<br>Open when you're tired</button>
+   <button class="envelope" onclick="openLetter(4)">💌<br>Open when you need support</button>
+   <button class="envelope" onclick="openLetter(5)">💌<br>Open when you're overthinking</button>
+   <button class="envelope" onclick="openLetter(6)">💌<br>Open anytime</button>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 11 -->
+<section class="page" id="page11">
+ <div class="content">
+  <div class="page-number">PAGE 11 / 12</div>
+  <h1>Our Signatures ✍️</h1>
+  <p>Tanda tangan secara manual di bawah ini.</p>
+
+  <div class="signature-area">
+   <label>Tanda tangan Ilyas</label>
+   <canvas id="sign1"></canvas>
+   <button class="card-btn" onclick="clearSign(1)">Hapus tanda tangan</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="signature-area">
+   <label>Tanda tangan Zaza</label>
+   <canvas id="sign2"></canvas>
+   <button class="card-btn" onclick="clearSign(2)">Hapus tanda tangan</button>
+  </div>
+
+  <p class="small">Tanda tangan tersimpan otomatis di perangkat ini.</p>
+ </div>
+</section>
+
+<!-- HALAMAN 12 -->
+<section class="page" id="page12">
+ <div class="content">
+  <div class="page-number">PAGE 12 / 12</div>
+  <h1>Your Message 💗</h1>
+  <p>Tuliskan namamu dan pesan yang ingin kamu sampaikan.</p>
+
+  <div class="field">
+   <label>Nama kamu</label>
+   <input type="text" id="messageName"
+    placeholder="Masukkan namamu...">
+  </div>
+
+  <div class="field">
+   <label>Pesan kamu</label>
+   <textarea id="messageInput"
+    placeholder="Tulis pesanmu di sini..."></textarea>
+  </div>
+
+  <button class="main-btn" onclick="sendMessage()">Kirim pesan ❤️</button>
+
+  <div class="divider"></div>
+  <h2>Pesan yang tersimpan</h2>
+  <div id="messages"></div>
+ </div>
+</section>
+
+<footer>Made with ❤️ for you</footer>
+</main>
+
+<!-- MODAL OPEN WHEN -->
+<div id="letterModal">
+ <div class="letter">
+  <div class="heart">💌</div>
+  <h2 id="letterTitle"></h2>
+  <p id="letterText"></p>
+  <button class="card-btn" onclick="closeLetter()">Tutup amplop</button>
+ </div>
+</div>
+
+<script>
+/* PENYIMPANAN */
+const STORE="forYouWebsiteDataV14";
+let data={};
+
+try{
+ data=JSON.parse(localStorage.getItem(STORE))||{};
+}catch(e){
+ data={};
+}
+
+function saveAll(){
+ try{
+  localStorage.setItem(STORE,JSON.stringify(data));
+ }catch(e){
+  alert("Penyimpanan perangkat penuh atau tidak tersedia.");
+ }
+}
+
+/* PASSWORD */
+const correctPassword="02-06-2026";
+const passwordInput=document.getElementById("passwordInput");
+
+passwordInput.addEventListener("input",function(){
+ let digits=this.value.replace(/\D/g,"").slice(0,8);
+ let formatted=digits;
+
+ if(digits.length>2){
+  formatted=digits.slice(0,2)+"-"+digits.slice(2);
+ }
+ if(digits.length>4){
+  formatted=digits.slice(0,2)+"-"+digits.slice(2,4)+"-"+digits.slice(4);
+ }
+
+ this.value=formatted;
+});
+
+function checkPassword(){
+ const answer=passwordInput.value.trim();
+ const warning=document.getElementById("warning");
+
+ if(answer===correctPassword){
+  unlockWebsite();
+ }else{
+  warning.textContent="Tanggal belum benar, coba periksa kembali.";
+  passwordInput.value="";
+ }
+}
+
+passwordInput.addEventListener("keydown",function(e){
+ if(e.key==="Enter")checkPassword();
+});
+
+function unlockWebsite(){
+ document.getElementById("lockScreen").classList.add("hidden");
+ document.getElementById("siteHeader").classList.remove("hidden");
+ document.getElementById("website").classList.remove("hidden");
+
+ data.unlocked=true;
+ saveAll();
+
+ createMenu();
+ restoreData();
+ setupWishlist();
+ setupSignatures();
+ startMemory();
+ startPuzzle();
+}
+
+/* MENU */
+const pageNames=[
+ "Welcome",
+ "Our Memories",
+ "A Little Message",
+ "My Wishlist and You",
+ "A Special Gift",
+ "Your Desire",
+ "Memory Match",
+ "Photo Puzzle",
+ "Our Happy Day",
+ "Open When",
+ "Our Signatures",
+ "Your Message"
+];
+
+function createMenu(){
+ const menu=document.getElementById("menuPanel");
+ menu.innerHTML="";
+
+ pageNames.forEach((name,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=(index+1)+". "+name;
+  btn.onclick=()=>{
+   goPage(index+1);
+   toggleMenu(false);
+  };
+  menu.appendChild(btn);
+ });
+}
+
+function toggleMenu(force){
+ const menu=document.getElementById("menuPanel");
+ if(force===false){
+  menu.classList.add("hidden");
+ }else{
+  menu.classList.toggle("hidden");
+ }
+}
+
+function goPage(number){
+ document.getElementById("page"+number)
+ .scrollIntoView({behavior:"smooth"});
+}
+
+/* MUSIK */
+const music=document.getElementById("music");
+const volume=document.getElementById("volume");
+
+volume.value=data.volume??0.2;
+music.volume=Number(volume.value);
+
+volume.addEventListener("input",()=>{
+ music.volume=Number(volume.value);
+ data.volume=music.volume;
+ saveAll();
+});
+
+function toggleMusic(){
+ if(music.paused){
+  music.play().catch(()=>{
+   alert("Pastikan file music.mp3 tersedia di folder website.");
+  });
+ }else{
+  music.pause();
+ }
+}
+
+/* HALAMAN 4: WISHLIST */
+function setupWishlist(){
+ const checks=document.querySelectorAll("[data-wish]");
+
+ checks.forEach(check=>{
+  const index=check.dataset.wish;
+
+  check.checked=!!(
+   data.wishlist&&data.wishlist[index]
+  );
+
+  check.addEventListener("change",()=>{
+   data.wishlist=data.wishlist||{};
+   data.wishlist[index]=check.checked;
+   saveAll();
+   updateWishProgress();
+  });
+ });
+
+ updateWishProgress();
+}
+
+function updateWishProgress(){
+ const checks=document.querySelectorAll("[data-wish]");
+ let total=0;
+
+ checks.forEach(check=>{
+  if(check.checked)total++;
+ });
+
+ document.getElementById("wishProgress").textContent=
+ total+" / "+checks.length+" wishlist selesai";
+}
+
+/* HADIAH */
+function openGift(){
+ document.getElementById("giftText").textContent=
+ "Hadiah terbesarnya adalah kenangan dan waktu baik yang bisa kita buat bersama. ❤️";
+
+ data.giftOpened=true;
+ saveAll();
+}
+
+/* KEINGINAN */
+function saveDesire(){
+ data.desire=document.getElementById("desire").value;
+ data.desireDate=document.getElementById("desireDate").value;
+ saveAll();
+
+ document.getElementById("desireStatus").textContent=
+ "Keinginan berhasil disimpan ❤️";
+}
+
+/* MEMORY MATCH */
+const symbols=["🌷","💗","⭐","🐱","🌙","🎀","🦋","🌸"];
+let memoryValues=[];
+let firstCard=null;
+let lockBoard=false;
+let matches=0;
+
+function startMemory(){
+ const grid=document.getElementById("memoryGrid");
+ grid.innerHTML="";
+
+ memoryValues=[...symbols,...symbols]
+ .sort(()=>Math.random()-.5);
+
+ firstCard=null;
+ lockBoard=false;
+ matches=0;
+ updateGameStatus();
+
+ memoryValues.forEach(symbol=>{
+  const btn=document.createElement("button");
+  btn.className="memory-card";
+  btn.textContent="?";
+  btn.dataset.symbol=symbol;
+  btn.onclick=()=>flipCard(btn);
+  grid.appendChild(btn);
+ });
+}
+
+function updateGameStatus(){
+ document.getElementById("gameStatus").textContent=
+ "Pasangan ditemukan: "+matches+" / 8";
+}
+
+function flipCard(card){
+ if(lockBoard||
+    card.classList.contains("open")||
+    card.classList.contains("done"))return;
+
+ card.textContent=card.dataset.symbol;
+ card.classList.add("open");
+
+ if(!firstCard){
+  firstCard=card;
+  return;
+ }
+
+ if(firstCard.dataset.symbol===card.dataset.symbol){
+  firstCard.classList.remove("open");
+  card.classList.remove("open");
+  firstCard.classList.add("done");
+  card.classList.add("done");
+  firstCard=null;
+  matches++;
+  updateGameStatus();
+
+  if(matches===8){
+   document.getElementById("gameStatus").textContent=
+   "Hebat! Semua pasangan ditemukan ❤️";
+  }
+ }else{
+  lockBoard=true;
+  const old=firstCard;
+  firstCard=null;
+
+  setTimeout(()=>{
+   old.textContent="?";
+   card.textContent="?";
+   old.classList.remove("open");
+   card.classList.remove("open");
+   lockBoard=false;
+  },750);
+ }
+}
+
+/* PHOTO PUZZLE */
+let puzzleOrder=[];
+let selectedPiece=null;
+const puzzleImage='foto1.jpg';
+
+function startPuzzle(){
+ const puzzle=document.getElementById('puzzle');
